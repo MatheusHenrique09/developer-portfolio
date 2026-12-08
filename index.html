@@ -8,296 +8,239 @@
       content="Portfólio Profissional de Matheus Henrique de Oliveira Mendes - Desenvolvedor Back-End & Analista de Sistemas"
     />
     <title>Portfólio - Matheus Mendes</title>
+    <link rel="canonical" href="https://matheushenrique09.github.io/developer-portfolio/" />
+    <meta name="theme-color" content="#0f172a" />
+
+    <!-- Open Graph / Twitter Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Matheus Mendes | Desenvolvedor Back-End & Analista de Sistemas" />
+    <meta property="og:description" content="Portfólio com projetos em PHP, Laravel, Python e Java, com base sólida em redes e infraestrutura." />
+    <meta property="og:url" content="https://matheushenrique09.github.io/developer-portfolio/" />
+    <meta property="og:image" content="https://matheushenrique09.github.io/developer-portfolio/assets/img/image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Estilos e Ícones Externos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
     />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
     <link
-      rel="shortcut icon"
+      rel="icon"
       href="assets/img/programacao.png"
-      type="image/x-icon"
+      type="image/png"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Matheus Henrique de Oliveira Mendes",
+        "jobTitle": "Desenvolvedor Back-End & Analista de Sistemas",
+        "url": "https://matheushenrique09.github.io/developer-portfolio/",
+        "alumniOf": "UNISUAM",
+        "sameAs": [
+          "https://github.com/MatheusHenrique09",
+          "https://linkedin.com/in/matheus-mendes-9a10b0290"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <!-- Canvas de Animação de Fundo -->
-    <canvas id="star-canvas"></canvas>
-    <canvas id="background-canvas"></canvas>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <div class="bg-shapes" aria-hidden="true"></div>
 
-    <!-- Botão Flutuante: Voltar ao Topo -->
-    <button
-      id="btn-topo"
-      class="floater"
-      title="Voltar ao topo"
-      aria-label="Voltar ao topo"
-    >
-      <i class="fas fa-chevron-up"></i>
-    </button>
+    <button id="btn-topo" class="floater" title="Voltar ao topo" aria-label="Voltar ao topo"><i class="fas fa-chevron-up"></i></button>
 
-    <!-- Cabeçalho & Navegação Principal -->
     <header>
       <nav class="navbar">
-        <div class="logo"><a href="#home">Matheus.dev</a></div>
-
-        <ul class="nav-links">
-          <li><a href="#home">Home</a></li>
+        <div class="logo"><a href="#home"><span class="logo-mark" aria-hidden="true">&lt;/&gt;</span><span>Matheus<span class="dev">.dev</span></span></a></div>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home">Início</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#habilidades">Habilidades</a></li>
           <li><a href="#projetos">Projetos</a></li>
-          <li class="dropdown">
-            <button class="dropdown-toggle" aria-expanded="false">
-              Contatos
-            </button>
-            <div class="dropdown-menu">
-              <a
-                href="https://wa.me/5521973835834?text=Olá%2C+vim+pelo+seu+site+e+gostaria+de+falar+com+você."
-                target="_blank"
-                title="WhatsApp"
-                ><i class="fab fa-whatsapp"></i> WhatsApp</a
-              >
-              <a
-                href="https://github.com/MatheusHenrique09"
-                target="_blank"
-                title="GitHub"
-                ><i class="fab fa-github"></i> GitHub</a
-              >
-              <a
-                href="https://linkedin.com/in/matheus-mendes-9a10b0290"
-                target="_blank"
-                title="LinkedIn"
-                ><i class="fab fa-linkedin-in"></i> LinkedIn</a
-              >
-              <a href="mailto:MatheusHdom@Gmail.com" title="E-mail"
-                ><i class="fas fa-envelope"></i> E-mail</a
-              >
-              <a
-                href="assets/cv/Matheus_Curriculo.pdf"
-                target="_blank"
-                title="Currículo"
-                ><i class="fas fa-file-alt"></i> Baixar CV</a
-              >
-            </div>
-          </li>
+          <li><a href="#formacao">Formação</a></li>
+          <li><a href="#contato">Contato</a></li>
         </ul>
-
-        <!-- Ações da Direita (Tema + Hambúrguer Mobile) -->
         <div class="nav-actions">
-          <button
-            id="theme-toggle"
-            class="theme-toggle"
-            aria-label="Alternar tema claro e escuro"
-          >
-            🌙
-          </button>
-          <button
-            class="hamburger"
-            id="hamburger"
-            aria-label="Abrir menu de navegação"
-          >
-            <i class="fas fa-bars"></i>
-          </button>
+          <button id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Alternar tema claro e escuro">🌙</button>
+          <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu de navegação"><i class="fas fa-bars"></i></button>
         </div>
       </nav>
     </header>
 
-    <main>
-      <!-- Seção Hero / Apresentação -->
+    <main id="main">
+      <!-- Hero -->
       <section id="home" class="hero">
-        <div class="hero-content">
-          <div class="hero-image">
-            <img
-              src="assets/img/photo.png"
-              alt="Foto de perfil de Matheus Henrique"
-              loading="lazy"
-            />
-          </div>
+        <div class="wrap hero-grid">
           <div class="hero-text">
-            <h1>Olá, sou o Matheus Mendes 👋</h1>
-            <p class="typing-effect">
-              Desenvolvedor Back-End & Analista de Sistemas
-            </p>
+            <span class="chip"><span class="dot"></span> Em busca da primeira oportunidade em TI</span>
+            <h1><span class="h1-sub">Olá, eu sou</span><span class="h1-name">Matheus <span class="accent">Mendes</span><span class="cursor" aria-hidden="true"></span></span></h1>
+            <p class="role">Desenvolvedor <strong>Back-End</strong> &amp; Analista de Sistemas</p>
+            <p class="tagline">Transformando ideias em soluções eficientes com tecnologia.</p>
             <div class="hero-actions">
-              <a href="#projetos" class="btn-cta">Veja meus projetos</a>
-              <a
-                href="assets/cv/Matheus_Curriculo.pdf"
-                target="_blank"
-                class="btn-secondary"
-                ><i class="fas fa-download"></i> Baixar CV</a
-              >
+              <a href="#projetos" class="btn-cta"><i class="fas fa-rocket"></i> Ver meus projetos <i class="fas fa-arrow-right"></i></a>
+              <a href="assets/cv/Matheus_Curriculo.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fas fa-download"></i> Baixar CV</a>
+            </div>
+          </div>
+          <div class="hero-art">
+            <div class="photo-fx">
+              <img src="assets/img/photo.jpg" alt="Foto de perfil de Matheus Mendes" width="420" height="525" fetchpriority="high" decoding="async" />
             </div>
           </div>
         </div>
+        <a class="scroll-hint" href="#sobre" aria-label="Rolar para a próxima seção"><span></span></a>
       </section>
 
-      <!-- Seção Sobre Mim -->
-      <section id="sobre" class="sobre">
-        <h2>Sobre Mim</h2>
-        <p>
-          Graduado em
-          <strong>Análise e Desenvolvimento de Sistemas (UNISUAM)</strong>, sou
-          um profissional focado no desenvolvimento <strong>Back-End</strong>,
-          criação de aplicações CRUD e modelagem de banco de dados.
-        </p>
-        <p>
-          Possuo experiência prática na construção de soluções utilizando
-          <strong>PHP, Laravel, Python, Java, C e MySQL/PostgreSQL</strong>.
-          Complemento minha formação com sólidos conhecimentos em
-          <strong>Redes de Computadores (Modelo OSI, TCP/IP, Subnetting)</strong
-          >, o que me dá uma visão integrada entre desenvolvimento de software e
-          infraestrutura.
-        </p>
-        <p>
-          Busco minha primeira oportunidade no mercado de TI como Desenvolvedor
-          Júnior ou Analista de Sistemas para aplicar soluções eficientes,
-          escrever código limpo e evoluir tecnicamente com a equipe.
-        </p>
+      <!-- Sobre -->
+      <section id="sobre" class="section">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <span class="chip"><i class="fas fa-user"></i> Quem sou eu</span>
+              <h2 class="title">Sobre <span class="accent">mim</span></h2>
+              <p class="lead">Desenvolvedor Back-End focado em soluções eficientes, código limpo e aprendizado contínuo.</p>
+              <p>Graduado em <strong>Análise e Desenvolvimento de Sistemas (UNISUAM)</strong>, atuo com desenvolvimento <strong>Back-End</strong>, aplicações CRUD e modelagem de banco de dados, usando <strong>PHP, Laravel, Python, Java, C e MySQL/PostgreSQL</strong>.</p>
+              <p>Complemento a formação com conhecimentos em <strong>Redes de Computadores</strong> (Modelo OSI, TCP/IP, Subnetting), o que me dá uma visão integrada entre software e infraestrutura. Busco minha primeira oportunidade como Desenvolvedor Júnior ou Analista de Sistemas.</p>
+              <a href="#contato" class="btn-cta"><i class="fas fa-envelope"></i> Vamos conversar <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <aside class="panel interests">
+              <h3 class="panel-title">Meus principais interesses</h3>
+              <ul>
+                <li><i class="fas fa-code"></i> Desenvolvimento Back-End</li>
+                <li><i class="fas fa-database"></i> Banco de Dados</li>
+                <li><i class="fas fa-network-wired"></i> Redes &amp; Infraestrutura</li>
+                <li><i class="fas fa-book-open"></i> Aprendizado contínuo</li>
+              </ul>
+            </aside>
+          </div>
+          <h3 class="subtitle">Minha trajetória</h3>
+          <ol class="timeline">
+            <li><span class="tl-icon"><i class="fas fa-graduation-cap"></i></span><h4>Graduação em Análise e Desenvolvimento de Sistemas</h4><p>UNISUAM · Jun/2023 a Jan/2026 · Concluído</p></li>
+            <li><span class="tl-icon"><i class="fas fa-briefcase"></i></span><h4>Desenvolvedor Back-End</h4><p>Projetos práticos com PHP, Laravel, Python e Java</p></li>
+            <li><span class="tl-icon"><i class="fas fa-chart-line"></i></span><h4>Em constante evolução</h4><p>Sempre aprendendo novas tecnologias e boas práticas</p></li>
+          </ol>
+        </div>
       </section>
 
-      <!-- Seção Competências Técnicas -->
-      <section id="habilidades" class="habilidades">
-        <h2>Competências Técnicas</h2>
-        <div class="skills-grid">
-          <div class="skill-category">
-            <h3><i class="fas fa-code"></i> Back-End & Linguagens</h3>
-            <p>PHP, Laravel, Python, Java, C, SQL</p>
-          </div>
-          <div class="skill-category">
-            <h3><i class="fas fa-database"></i> Bancos de Dados</h3>
-            <p>
-              MySQL, PostgreSQL, Modelagem Relacional, Estruturas CRUD,
-              Consultas SQL
-            </p>
-          </div>
-          <div class="skill-category">
-            <h3><i class="fas fa-network-wired"></i> Redes & Infraestrutura</h3>
-            <p>
-              Modelo OSI, TCP/IP, Subnetting, Roteamento e Monitoramento de
-              Redes
-            </p>
-          </div>
-          <div class="skill-category">
-            <h3><i class="fas fa-globe"></i> Front-End & Web</h3>
-            <p>
-              HTML5, CSS3, JavaScript (ES6+), Layouts Responsivos, Consumo de
-              APIs
-            </p>
-          </div>
-          <div class="skill-category">
-            <h3><i class="fas fa-chart-bar"></i> Ferramentas & Outros</h3>
-            <p>
-              Git/GitHub, Power BI, Excel Avançado (Dashboards), Pacote Office
-            </p>
-          </div>
-          <div class="skill-category">
-            <h3><i class="fas fa-tools"></i> Metodologias & Práticas</h3>
-            <p>
-              Desenvolvimento Ágil, Arquitetura MVC, Testes Básicos, Segurança
-              em Redes
-            </p>
+      <!-- Habilidades -->
+      <section id="habilidades" class="section">
+        <div class="wrap">
+          <span class="chip"><i class="fas fa-layer-group"></i> Competências</span>
+          <h2 class="title">Competências <span class="accent">Técnicas</span></h2>
+          <div class="skills-grid">
+            <div class="panel skill"><h3><i class="fas fa-code"></i> Back-End &amp; Linguagens</h3><div class="chips"><span class="tech"><i class="devicon-php-plain colored" aria-hidden="true"></i>PHP</span><span class="tech"><i class="devicon-laravel-plain colored" aria-hidden="true"></i>Laravel</span><span class="tech"><i class="devicon-python-plain colored" aria-hidden="true"></i>Python</span><span class="tech"><i class="devicon-java-plain colored" aria-hidden="true"></i>Java</span><span class="tech"><i class="devicon-c-plain colored" aria-hidden="true"></i>C</span><span class="tech"><i class="fas fa-database" aria-hidden="true"></i>SQL</span></div></div>
+            <div class="panel skill"><h3><i class="fas fa-database"></i> Bancos de Dados</h3><div class="chips"><span class="tech"><i class="devicon-mysql-plain colored" aria-hidden="true"></i>MySQL</span><span class="tech"><i class="devicon-postgresql-plain colored" aria-hidden="true"></i>PostgreSQL</span><span class="tech"><i class="fas fa-diagram-project" aria-hidden="true"></i>Modelagem Relacional</span><span class="tech"><i class="fas fa-table-list" aria-hidden="true"></i>Estruturas CRUD</span><span class="tech"><i class="fas fa-magnifying-glass" aria-hidden="true"></i>Consultas SQL</span></div></div>
+            <div class="panel skill"><h3><i class="fas fa-network-wired"></i> Redes &amp; Infraestrutura</h3><div class="chips"><span class="tech"><i class="fas fa-layer-group" aria-hidden="true"></i>Modelo OSI</span><span class="tech"><i class="fas fa-ethernet" aria-hidden="true"></i>TCP/IP</span><span class="tech"><i class="fas fa-sitemap" aria-hidden="true"></i>Subnetting</span><span class="tech"><i class="fas fa-route" aria-hidden="true"></i>Roteamento</span><span class="tech"><i class="fas fa-satellite-dish" aria-hidden="true"></i>Monitoramento de Redes</span></div></div>
+            <div class="panel skill"><h3><i class="fas fa-globe"></i> Front-End &amp; Web</h3><div class="chips"><span class="tech"><i class="devicon-html5-plain colored" aria-hidden="true"></i>HTML5</span><span class="tech"><i class="devicon-css3-plain colored" aria-hidden="true"></i>CSS3</span><span class="tech"><i class="devicon-javascript-plain colored" aria-hidden="true"></i>JavaScript</span><span class="tech"><i class="fas fa-mobile-screen" aria-hidden="true"></i>Layouts Responsivos</span><span class="tech"><i class="fas fa-plug" aria-hidden="true"></i>Consumo de APIs</span></div></div>
+            <div class="panel skill"><h3><i class="fas fa-chart-bar"></i> Ferramentas &amp; Outros</h3><div class="chips"><span class="tech"><i class="devicon-git-plain colored" aria-hidden="true"></i>Git</span><span class="tech"><i class="devicon-github-original" aria-hidden="true"></i>GitHub</span><span class="tech"><i class="fas fa-chart-column" aria-hidden="true"></i>Power BI</span><span class="tech"><i class="fas fa-file-excel" aria-hidden="true"></i>Excel Avançado</span><span class="tech"><i class="fas fa-briefcase" aria-hidden="true"></i>Pacote Office</span></div></div>
+            <div class="panel skill"><h3><i class="fas fa-tools"></i> Metodologias &amp; Práticas</h3><div class="chips"><span class="tech"><i class="fas fa-rotate" aria-hidden="true"></i>Desenvolvimento Ágil</span><span class="tech"><i class="fas fa-cubes" aria-hidden="true"></i>Arquitetura MVC</span><span class="tech"><i class="fas fa-vial-circle-check" aria-hidden="true"></i>Testes Básicos</span><span class="tech"><i class="fas fa-shield-halved" aria-hidden="true"></i>Segurança em Redes</span></div></div>
           </div>
         </div>
       </section>
 
-      <!-- Seção de Projetos com Carrossel Dinâmico -->
-      <section id="projetos" class="projetos">
-        <h2>Projetos em Destaque</h2>
-
-        <!-- Filtros por Categoria -->
-        <div class="filter-buttons">
-          <button class="btn-filter active" data-filter="all">Todos</button>
-          <button class="btn-filter" data-filter="backend">Back-End</button>
-          <button class="btn-filter" data-filter="redes">Redes & Infra</button>
-        </div>
-
-        <!-- Container do Carrossel -->
-        <div class="carousel-container">
-          <button
-            class="carousel-btn prev"
-            id="prevBtn"
-            aria-label="Projeto anterior"
-          >
-            <i class="fas fa-chevron-left"></i>
-          </button>
-
-          <!-- O Javascript preenche essa div com os cards -->
-          <div class="projects-grid" id="projects-container"></div>
-
-          <button
-            class="carousel-btn next"
-            id="nextBtn"
-            aria-label="Próximo projeto"
-          >
-            <i class="fas fa-chevron-right"></i>
-          </button>
+      <!-- Projetos -->
+      <section id="projetos" class="section">
+        <div class="wrap">
+          <span class="chip"><i class="fas fa-folder-open"></i> Portfólio</span>
+          <h2 class="title">Meus <span class="accent">Projetos</span></h2>
+          <p class="lead">Alguns dos meus principais projetos, desenvolvidos com foco em qualidade e boas práticas.</p>
+          <div class="filter-buttons" role="group" aria-label="Filtrar projetos por categoria">
+            <button class="btn-filter active" data-filter="all" aria-pressed="true"><i class="fas fa-th-large"></i> Todos</button>
+            <button class="btn-filter" data-filter="backend" aria-pressed="false"><i class="fas fa-server"></i> Back-End</button>
+            <button class="btn-filter" data-filter="redes" aria-pressed="false"><i class="fas fa-network-wired"></i> Redes &amp; Infra</button>
+          </div>
+          <p class="filter-status" id="filter-status" aria-live="polite"></p>
+          <noscript><p class="empty-state">Os projetos são carregados com JavaScript. Veja todos em <a href="https://github.com/MatheusHenrique09" target="_blank" rel="noopener noreferrer">github.com/MatheusHenrique09</a>.</p></noscript>
+          <div class="carousel-container">
+            <button class="carousel-btn prev" id="prevBtn" aria-label="Projeto anterior"><i class="fas fa-chevron-left"></i></button>
+            <div class="projects-grid" id="projects-container"></div>
+            <button class="carousel-btn next" id="nextBtn" aria-label="Próximo projeto"><i class="fas fa-chevron-right"></i></button>
+          </div>
         </div>
       </section>
 
-      <!-- Mini-Game Interativo -->
-      <section id="game" class="game-section">
-        <div class="container">
-          <h3>Mini-Game Interativo: Snake</h3>
-          <canvas id="snake" width="400" height="400"></canvas>
-          <p>Use as teclas de seta do teclado para mover a cobrinha</p>
+      <!-- Formação -->
+      <section id="formacao" class="section">
+        <div class="wrap">
+          <span class="chip"><i class="fas fa-graduation-cap"></i> Minha formação</span>
+          <h2 class="title">Formação Acadêmica e <span class="accent">Certificações</span></h2>
+          <p class="lead">Aprendizado contínuo para evoluir como desenvolvedor.</p>
+          <div class="panel edu">
+            <h3 class="panel-title"><i class="fas fa-graduation-cap"></i> Formação Acadêmica</h3>
+            <div class="edu-row">
+              <span class="edu-icon"><i class="fas fa-university"></i></span>
+              <div><h4>Graduação em Análise e Desenvolvimento de Sistemas</h4><p>UNISUAM · Jun/2023 a Jan/2026</p></div>
+              <span class="badge"><i class="fas fa-check-circle"></i> Concluído</span>
+            </div>
+          </div>
+          <div class="panel edu">
+            <h3 class="panel-title"><i class="fas fa-award"></i> Certificações</h3>
+            <div class="cert-grid">
+              <div class="cert"><i class="fas fa-database"></i><h4>Desenvolvimento de Banco de Dados: MySQL</h4><p>Senac Rio</p></div>
+              <div class="cert"><i class="fas fa-chart-pie"></i><h4>Análise de Dados com Power BI</h4><p>Senac Rio</p></div>
+              <div class="cert"><i class="fas fa-table"></i><h4>Excel Dashboard e Pacote Office</h4><p>Senac Rio</p></div>
+            </div>
+          </div>
+          <!-- Dica: adicione aqui seu nível de inglês, se quiser. -->
+        </div>
+      </section>
+
+      <!-- Contato -->
+      <section id="contato" class="section">
+        <div class="wrap split">
+          <div>
+            <span class="chip"><i class="fas fa-envelope"></i> Vamos conversar</span>
+            <h2 class="title">Entre em <span class="accent">contato</span></h2>
+            <p class="lead">Tem um projeto em mente, uma oportunidade ou quer trocar uma ideia? Será um prazer conversar com você!</p>
+            <a class="panel info" href="mailto:MatheusHdom@Gmail.com"><i class="fas fa-envelope"></i><span><strong>E-mail</strong>MatheusHdom@Gmail.com</span></a>
+            <a class="panel info" href="https://wa.me/5521973835834?text=Ol%C3%A1%2C%20vim%20pelo%20seu%20site%20e%20gostaria%20de%20falar%20com%20voc%C3%AA." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i><span><strong>WhatsApp</strong>(21) 97383-5834</span></a>
+            <div class="panel info"><i class="fas fa-map-marker-alt"></i><span><strong>Localização</strong>Rio de Janeiro, RJ</span></div>
+            <div class="social-icons">
+              <a href="https://github.com/MatheusHenrique09" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://linkedin.com/in/matheus-mendes-9a10b0290" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="mailto:MatheusHdom@Gmail.com" title="E-mail" aria-label="E-mail"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+          <form class="panel form" id="contact-form">
+            <h3 class="panel-title">Envie uma mensagem</h3>
+            <p class="form-hint">Ao enviar, seu aplicativo de e-mail abre com a mensagem pronta.</p>
+            <div class="form-row">
+              <label><span>Seu nome</span><input type="text" name="nome" required autocomplete="name" /></label>
+              <label><span>Seu e-mail</span><input type="email" name="email" required autocomplete="email" /></label>
+            </div>
+            <label><span>Assunto</span><input type="text" name="assunto" required /></label>
+            <label><span>Sua mensagem</span><textarea name="mensagem" rows="5" required></textarea></label>
+            <button type="submit" class="btn-cta btn-block"><i class="fas fa-paper-plane"></i> Enviar mensagem</button>
+          </form>
         </div>
       </section>
     </main>
 
-    <!-- Modal Interativa de Detalhes -->
-    <div id="project-modal" class="modal" aria-hidden="true">
+    <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
       <div class="modal-content">
-        <button class="close-modal" id="close-modal" aria-label="Fechar modal">
-          &times;
-        </button>
-        <h3 id="modal-title">Título do Projeto</h3>
+        <button class="close-modal" id="close-modal" aria-label="Fechar modal">&times;</button>
+        <h2 id="modal-title">Título do Projeto</h2>
         <div class="modal-body">
           <p><strong>🎯 Problema:</strong> <span id="modal-problem"></span></p>
-          <p>
-            <strong>⚡ Desafio Técnico:</strong>
-            <span id="modal-challenge"></span>
-          </p>
+          <p><strong>⚡ Desafio Técnico:</strong> <span id="modal-challenge"></span></p>
           <p><strong>🏗️ Arquitetura:</strong> <span id="modal-arch"></span></p>
         </div>
-        <div class="modal-footer">
-          <a id="modal-github" href="#" target="_blank" class="btn-cta"
-            ><i class="fab fa-github"></i> Repositório no GitHub</a
-          >
-        </div>
+        <div class="modal-footer"><a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="btn-cta"><i class="fab fa-github"></i> Repositório no GitHub</a></div>
       </div>
     </div>
 
-    <!-- Rodapé -->
     <footer class="footer">
-      <div class="footer-content">
-        <p>
-          &copy; 2026 Matheus Henrique de Oliveira Mendes. Todos os direitos
-          reservados.
-        </p>
-        <div class="social-icons">
-          <a
-            href="https://wa.me/5521973835834?text=Olá%2C+vim+pelo+seu+site+e+gostaria+de+falar+com+você."
-            target="_blank"
-            title="WhatsApp"
-            ><i class="fab fa-whatsapp"></i
-          ></a>
-          <a
-            href="https://github.com/MatheusHenrique09"
-            target="_blank"
-            title="GitHub"
-            ><i class="fab fa-github"></i
-          ></a>
-          <a
-            href="https://linkedin.com/in/matheus-mendes-9a10b0290"
-            target="_blank"
-            title="LinkedIn"
-            ><i class="fab fa-linkedin-in"></i
-          ></a>
-          <a href="mailto:MatheusHdom@Gmail.com" title="E-mail"
-            ><i class="fas fa-envelope"></i
-          ></a>
-        </div>
-      </div>
+      <p class="thanks">Obrigado por visitar meu portfólio!</p>
+      <p><strong class="accent">Matheus.dev</strong> · Desenvolvedor Back-End</p>
+      <p class="copy">&copy; 2026 Matheus Henrique de Oliveira Mendes. Todos os direitos reservados.</p>
     </footer>
 
     <script src="assets/js/script.js"></script>

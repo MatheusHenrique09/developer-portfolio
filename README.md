@@ -1,30 +1,89 @@
 # 🚀 Developer Portfolio - Matheus Henrique
 
-Bem-vindo ao repositório do meu portfólio pessoal. Este site foi desenvolvido para centralizar e apresentar meus principais projetos, habilidades técnicas e experiências na área de desenvolvimento de software e infraestrutura.
+Bem-vindo ao repositório do meu portfólio pessoal. Este site centraliza e apresenta meus principais projetos, habilidades técnicas e formação na área de desenvolvimento de software e infraestrutura.
 
 <img src="assets/img/image.png" alt="Foto de Capa do Portfólio" width="100%">
 
 ## 🌐 Acesse o Site
 
-[matheushenrique09.github.io/developer-portfolio/](https://matheushenrique09.github.io/developer-portfolio/)
+[matheushenrique09.github.io/developer-portfolio](https://matheushenrique09.github.io/developer-portfolio/)
 
 ## 🛠️ Tecnologias Utilizadas
 
-Este projeto foi construído utilizando as tecnologias fundamentais da web (sem frameworks) para garantir máxima performance e simplicidade:
+Somente tecnologias nativas da web (sem frameworks), para manter o site rápido e simples:
 
-* **HTML5:** Estruturação semântica do conteúdo.
-* **CSS3:** Estilização responsiva e moderna.
-* **JavaScript (Vanilla):** Manipulação dinâmica do DOM para renderização das seções e componentes.
-* **GitHub Pages:** Hospedagem direta e automatizada a partir do repositório.
+* **HTML5:** estrutura semântica do conteúdo.
+* **CSS3:** layout responsivo, tema claro/escuro.
+* **JavaScript (Vanilla):** renderização dos projetos, filtros, carrossel, modal, tema e rolagem por seções.
+* **GitHub Pages:** hospedagem direta a partir do repositório.
 
-## ⚙️ Arquitetura & Estrutura de Arquivos
+## 📁 Estrutura de Arquivos
 
-O portfólio adota uma abordagem modular e escalável. Os dados dos projetos não estão fixos no HTML; eles são lidos dinamicamente de um arquivo JSON mantido na pasta do script.
+```text
+.
+├── index.html
+├── 404.html
+├── robots.txt
+├── sitemap.xml
+├── .github/workflows/links.yml   # verificação de links quebrados
+└── assets/
+    ├── css/style.css             # estilos, temas e responsividade
+    ├── js/
+    │   ├── script.js             # menu, tema, projetos, carrossel, modal, rolagem
+    │   └── projetos.json         # dados dos projetos
+    ├── img/
+    └── cv/Matheus_Curriculo.pdf
+```
 
-1. Os dados de cada projeto são gerenciados no arquivo `assets/js/projetos.json`.
-2. O arquivo `assets/js/script.js` consome esse JSON e renderiza os cards de projetos na seção correspondente do `index.html`.
+Os dados dos projetos não ficam fixos no HTML: `script.js` lê `assets/js/projetos.json` e renderiza os cards. Para incluir um projeto novo, basta adicionar um objeto ao JSON.
 
-Essa estrutura facilita a inclusão de novos projetos no futuro sem a necessidade de alterar a marcação do HTML diretamente.
+## ▶️ Como Rodar Localmente
+
+Os projetos são lidos via `fetch`, então abrir o `index.html` direto do disco (`file://`) não carrega os cards. Use um servidor local:
+
+```bash
+python -m http.server 8000
+# abra http://localhost:8000
+```
+
+Ou use a extensão **Live Server** do VS Code.
+
+## ➕ Como Adicionar um Projeto
+
+Em `assets/js/projetos.json`, adicione um item neste formato:
+
+```json
+{
+  "id": "5",
+  "titulo": "Nome do projeto",
+  "categoria": "backend",
+  "descricao": "Resumo em uma frase.",
+  "tecnologias": ["PHP", "Laravel"],
+  "problema": "Que problema o projeto resolve.",
+  "desafio": "O principal desafio técnico.",
+  "arquitetura": "Como foi estruturado.",
+  "imagem": "assets/img/projetos/meu-projeto.png",
+  "linkGithub": "https://github.com/usuario/repositorio"
+}
+```
+
+O campo `imagem` é opcional: se ficar vazio (`""`), o card mostra uma imagem provisória. Para usar um print real, salve o arquivo em `assets/img/projetos/` e informe o caminho. A `categoria` deve ser `backend` ou `redes`, os valores usados pelos filtros do `index.html`.
+
+## ♿ Acessibilidade e SEO
+
+* Link "Pular para o conteúdo" e foco visível.
+* Modal com `role="dialog"`, foco preso, fechamento com `Esc` e retorno do foco.
+* Tema claro/escuro salvo no navegador e inicial conforme `prefers-color-scheme`.
+* `prefers-reduced-motion` respeitado (fundos animados são desativados).
+* Open Graph, Twitter Card, JSON-LD, `canonical`, `sitemap.xml` e `robots.txt`.
+
+## 🔎 Qualidade
+
+O workflow `.github/workflows/links.yml` verifica links quebrados a cada push e uma vez por mês.
+
+## 📄 Licença
+
+Distribuído sob a licença descrita em [LICENSE](LICENSE).
 
 ---
 Desenvolvido por Matheus Henrique.

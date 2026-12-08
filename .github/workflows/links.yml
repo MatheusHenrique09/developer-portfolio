@@ -1,0 +1,19 @@
+name: Verificar links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 12 1 * *"
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checar links quebrados
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude 'wa\.me' --exclude 'linkedin\.com' './**/*.html' './**/*.md'
+          fail: true

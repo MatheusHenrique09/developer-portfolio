@@ -3,44 +3,85 @@
     "id": "1",
     "titulo": "PharmaStock - Controle de Farmácia",
     "categoria": "backend",
-    "descricao": "Sistema completo para gerenciamento, cadastro e controle de estoque de medicamentos e produtos farmacêuticos.",
-    "tecnologias": ["PHP", "Laravel", "SQLite", "Bootstrap 5"],
-    "problema": "Dificuldade na rastreabilidade de lotes, controle de validade e baixa automatizada do estoque de medicamentos.",
-    "desafio": "Garantir a consistência das transações de entrada/saída e aplicar regras de negócio estritas na camada de serviços do ecossistema Laravel.",
-    "arquitetura": "Aplicação web estruturada no padrão MVC utilizando framework Laravel, ORM Eloquent, banco SQLite e interface responsiva com Bootstrap 5.",
+    "descricao": "Sistema de estoque de farmácia com alertas automáticos de estoque mínimo e de validade, busca e paginação.",
+    "tecnologias": [
+      "PHP",
+      "Laravel 12",
+      "SQLite",
+      "Bootstrap 5"
+    ],
+    "problema": "Acompanhar o estoque mínimo e as datas de validade dos medicamentos para evitar falta de produtos e perdas por vencimento.",
+    "desafio": "Gerar alertas automáticos (estoque abaixo do mínimo, vencidos e a vencer em 30 dias) e validar os dados com rigor no servidor.",
+    "arquitetura": "Aplicação web em MVC com Laravel 12 e Eloquent ORM, banco SQLite e views Blade com Bootstrap 5.3. Busca por nome, fabricante ou lote e paginação nativa.",
+    "imagem": "",
     "linkGithub": "https://github.com/MatheusHenrique09/pharmacy-inventory-system"
   },
   {
     "id": "2",
-    "titulo": "Gerenciador de Acervo de Livros",
+    "titulo": "Gerenciador de Biblioteca",
     "categoria": "backend",
-    "descricao": "Aplicação web para catálogo, inventário e controle de empréstimos de acervo bibliográfico.",
-    "tecnologias": ["PHP", "MySQL", "HTML5", "CSS3"],
-    "problema": "Controle manual ineficiente de empréstimos, devoluções em atraso e gestão do inventário bibliográfico.",
-    "desafio": "Modelagem e otimização de relacionamentos N:N no MySQL para vincular usuários, livros e histórico de movimentações.",
-    "arquitetura": "Aplicação web estruturada no padrão MVC utilizando PHP nativo, sanitização de dados e banco de dados relacional MySQL.",
-    "linkGithub": "https://github.com/MatheusHenrique09/Book_Inventory_Management"
+    "descricao": "CRUD completo de acervo bibliográfico com busca em tempo real e validações no backend.",
+    "tecnologias": [
+      "PHP",
+      "Laravel 12",
+      "SQLite",
+      "Bootstrap 5",
+      "JavaScript"
+    ],
+    "problema": "Cadastrar e consultar o acervo de uma biblioteca de forma organizada, com dados consistentes.",
+    "desafio": "Aceitar valores monetários com vírgula ou ponto, convertendo-os para o formato do banco no envio, e validar tudo no servidor.",
+    "arquitetura": "Laravel 12 com Form Request (StoreBibliotecaRequest) para validação, views Blade com Bootstrap 5.3, filtro em tempo real em JavaScript puro, paginação e mensagens flash.",
+    "imagem": "",
+    "linkGithub": "https://github.com/MatheusHenrique09/library-management-laravel"
   },
   {
     "id": "3",
-    "titulo": "Monitor de Ativos de Rede",
+    "titulo": "Network Asset Monitor",
     "categoria": "redes",
-    "descricao": "Script em Python para monitoramento de dispositivos conectados e verificação de protocolos de rede.",
-    "tecnologias": ["Python", "Sockets", "TCP/IP", "ICMP"],
-    "problema": "Falta de visibilidade rápida sobre quais dispositivos e portas estão ativos em subredes locais.",
-    "desafio": "Tratamento eficiente de varreduras assíncronas/concorrentes sem causar estouro de sockets ou sobrecarga de tráfego na interface.",
-    "arquitetura": "Script Python modular baseado na manipulação direta de sockets TCP/UDP, envio de pacotes ICMP ping e geração automática de logs.",
-    "linkGithub": "https://github.com/MatheusHenrique09/Network-Asset-Monitor"
+    "descricao": "Monitor de ativos de rede em Python: teste de conectividade ICMP e scanner de portas TCP.",
+    "tecnologias": [
+      "Python",
+      "Socket",
+      "ICMP",
+      "JSON",
+      "unittest"
+    ],
+    "problema": "Verificar se hosts da rede estão acessíveis e quais portas TCP estão abertas.",
+    "desafio": "Combinar o teste de ping com o scanner de portas via sockets (padrão 1-1024) e exportar os resultados de forma estruturada em JSON.",
+    "arquitetura": "Classe NetworkMonitor em monitor.py, ponto de entrada em main.py, funções auxiliares em utils.py e testes unitários com unittest na pasta tests.",
+    "imagem": "",
+    "linkGithub": "https://github.com/MatheusHenrique09/network-asset-monitor"
   },
   {
     "id": "4",
-    "titulo": "Monitor de Rede Web",
-    "categoria": "redes",
-    "descricao": "Dashboard interativo para visualização de métricas e status de disponibilidade de ativos de infraestrutura em tempo real.",
-    "tecnologias": ["Python", "Flask", "JavaScript", "HTML/CSS"],
-    "problema": "Ausência de uma interface gráfica centralizada para acompanhar a latência e o status de disponibilidade da infraestrutura em tempo real.",
-    "desafio": "Sincronizar a coleta contínua do motor de varredura em Python com a atualização dinâmica dos elementos na interface web.",
-    "arquitetura": "Arquitetura desacoplada com backend em Python fornecendo métricas estruturadas via API/sockets e frontend web responsivo para exibição do status.",
-    "linkGithub": "https://github.com/MatheusHenrique09/Network-Asset-Monitor"
+    "titulo": "CLI Banking System",
+    "categoria": "backend",
+    "descricao": "Sistema bancário em linha de comando com POO, validações e testes unitários.",
+    "tecnologias": [
+      "Python",
+      "POO",
+      "unittest"
+    ],
+    "problema": "Modelar operações bancárias básicas (conta, depósito, saque, saldo e extrato) em uma aplicação de terminal.",
+    "desafio": "Garantir a integridade das operações, como validação de saldo no saque e das entradas, cobrindo as regras com testes automatizados.",
+    "arquitetura": "Arquitetura modular: bank.py com as classes Conta e Banco (POO), main.py com o menu CLI e testes em tests/test_bank.py.",
+    "imagem": "",
+    "linkGithub": "https://github.com/MatheusHenrique09/cli-banking-system"
+  },
+  {
+    "id": "5",
+    "titulo": "Text Stylometry Detector",
+    "categoria": "backend",
+    "descricao": "Algoritmo de análise estatística de texto para identificar assinatura estilométrica e similaridade textual.",
+    "tecnologias": [
+      "Análise de texto",
+      "Estatística",
+      "Método COH-PIAH"
+    ],
+    "problema": "Identificar a assinatura estilométrica de um texto e medir o quanto ele se parece com outros.",
+    "desafio": "Implementar o método COH-PIAH, que compara textos a partir de características estatísticas da escrita.",
+    "arquitetura": "Algoritmo de análise estatística de texto, com o código-fonte organizado na pasta src do repositório.",
+    "imagem": "",
+    "linkGithub": "https://github.com/MatheusHenrique09/text-stylometry-detector"
   }
 ]
