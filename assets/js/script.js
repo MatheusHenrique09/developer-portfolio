@@ -463,3 +463,34 @@ function configurarModal() {
     io.observe(el);
   });
 })();
+
+// --- 16. Certificações: "Mostrar todas" no celular ---
+(() => {
+  const grid = document.getElementById('cert-grid');
+  const btn = document.getElementById('cert-toggle');
+  if (!grid || !btn) return;
+  const total = grid.querySelectorAll('.cert').length;
+  btn.textContent = `Mostrar todas (${total})`;
+  btn.addEventListener('click', () => {
+    const aberto = grid.classList.toggle('collapsed') === false;
+    btn.setAttribute('aria-expanded', String(aberto));
+    btn.textContent = aberto ? 'Mostrar menos' : `Mostrar todas (${total})`;
+  });
+})();
+
+// --- 17. Certificações: indicador de "tem mais" na rolagem interna ---
+(() => {
+  const grid = document.getElementById('cert-grid');
+  const hint = document.querySelector('.cert-hint');
+  if (!grid) return;
+  const atualizar = () => {
+    const temMais = grid.scrollTop + grid.clientHeight < grid.scrollHeight - 4;
+    grid.classList.toggle('has-more', temMais);
+    if (hint && window.matchMedia('(min-width: 701px)').matches) {
+      hint.style.visibility = temMais || grid.scrollTop === 0 ? 'visible' : 'hidden';
+    }
+  };
+  grid.addEventListener('scroll', atualizar, { passive: true });
+  window.addEventListener('resize', atualizar);
+  atualizar();
+})();

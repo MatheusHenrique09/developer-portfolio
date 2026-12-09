@@ -175,13 +175,13 @@
             <h3 class="panel-title"><svg class="ic ic-graduation-cap" aria-hidden="true"><use href="#i-graduation-cap"/></svg> Formação Acadêmica</h3>
             <div class="edu-row">
               <span class="edu-icon"><svg class="ic ic-university" aria-hidden="true"><use href="#i-university"/></svg></span>
-              <div><h4>Tecnólogo em Análise e Desenvolvimento de Sistemas</h4><p>UNISUAM · Concluído em 12/2025 · Colação em 02/2026 · Diploma registrado em 03/2026 · CR 9,48</p></div>
+              <div><h4>Tecnólogo em Análise e Desenvolvimento de Sistemas</h4><p>UNISUAM · CR 9,48</p><p class="edu-meta">Conclusão em 12/2025 · Colação em 02/2026 · Diploma registrado em 03/2026</p></div>
               <span class="badge"><svg class="ic ic-check-circle" aria-hidden="true"><use href="#i-check-circle"/></svg> Concluído</span>
             </div>
           </div>
           <div class="panel edu">
             <h3 class="panel-title"><svg class="ic ic-award" aria-hidden="true"><use href="#i-award"/></svg> Certificações</h3>
-            <div class="cert-grid">
+            <div class="cert-grid collapsed has-more" id="cert-grid" role="region" aria-label="Lista de certificações (role para ver todas)" tabindex="0">
               <div class="cert"><span class="cert-ic"><svg class="ic ic-brand ic-php" aria-hidden="true"><use href="#b-php"/></svg></span><div><h4>Programação em PHP</h4><p>Senac RJ · 60 h</p></div></div>
               <div class="cert"><span class="cert-ic"><svg class="ic ic-database" aria-hidden="true"><use href="#i-database"/></svg></span><div><h4>Desenvolvimento de Banco de Dados</h4><p>Senac RJ · 48 h</p></div></div>
               <div class="cert"><span class="cert-ic"><svg class="ic ic-code" aria-hidden="true"><use href="#i-code"/></svg></span><div><h4>Desafios de Programação</h4><p>Senac RJ · 48 h</p></div></div>
@@ -193,6 +193,8 @@
               <div class="cert"><span class="cert-ic"><svg class="ic ic-table" aria-hidden="true"><use href="#i-table"/></svg></span><div><h4>Excel Dashboard: Planilhas Gerenciais</h4><p>Senac RJ · 24 h</p></div></div>
               <div class="cert"><span class="cert-ic"><svg class="ic ic-wand-magic-sparkles" aria-hidden="true"><use href="#i-wand-magic-sparkles"/></svg></span><div><h4>Fundamentos para uma Carreira em IA Generativa (2023)</h4><p>LinkedIn Learning / Microsoft · 4h34</p></div></div>
             </div>
+            <p class="cert-hint">Role a lista para ver as 10 certificações</p>
+            <button type="button" class="cert-toggle" id="cert-toggle" aria-expanded="false" aria-controls="cert-grid">Mostrar todas (10)</button>
           </div>
           <div class="panel edu">
             <h3 class="panel-title"><svg class="ic ic-language" aria-hidden="true"><use href="#i-language"/></svg> Idiomas</h3>
