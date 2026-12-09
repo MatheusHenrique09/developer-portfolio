@@ -14,7 +14,7 @@ Somente tecnologias nativas da web (sem frameworks), para manter o site rápido 
 
 * **HTML5:** estrutura semântica do conteúdo.
 * **CSS3:** layout responsivo, tema claro/escuro.
-* **JavaScript (Vanilla):** renderização dos projetos, filtros, carrossel, modal, tema e rolagem por seções.
+* **JavaScript (Vanilla):** renderização dos projetos, filtros, carrossel, modal e tema.
 * **GitHub Pages:** hospedagem direta a partir do repositório.
 
 ## 📁 Estrutura de Arquivos
@@ -28,8 +28,9 @@ Somente tecnologias nativas da web (sem frameworks), para manter o site rápido 
 ├── .github/workflows/links.yml   # verificação de links quebrados
 └── assets/
     ├── css/style.css             # estilos, temas e responsividade
+    ├── fonts/                    # fonte Inter (hospedada localmente)
     ├── js/
-    │   ├── script.js             # menu, tema, projetos, carrossel, modal, rolagem
+    │   ├── script.js             # menu, tema, projetos, carrossel, modal
     │   └── projetos.json         # dados dos projetos
     ├── img/
     └── cv/Matheus_Curriculo.pdf
@@ -69,6 +70,10 @@ Em `assets/js/projetos.json`, adicione um item neste formato:
 
 O campo `imagem` é opcional: se ficar vazio (`""`), o card mostra uma imagem provisória. Para usar um print real, salve o arquivo em `assets/img/projetos/` e informe o caminho. A `categoria` deve ser `backend` ou `redes`, os valores usados pelos filtros do `index.html`.
 
+## 🔒 Sem dependências externas
+
+Fontes e ícones ficam dentro do projeto (nada de CDN): a fonte Inter em `assets/fonts/` e os ícones como SVG embutido no `index.html`. O site funciona offline e não depende de serviços de terceiros.
+
 ## ♿ Acessibilidade e SEO
 
 * Link "Pular para o conteúdo" e foco visível.
@@ -80,6 +85,12 @@ O campo `imagem` é opcional: se ficar vazio (`""`), o card mostra uma imagem pr
 ## 🔎 Qualidade
 
 O workflow `.github/workflows/links.yml` verifica links quebrados a cada push e uma vez por mês.
+
+## 🙏 Créditos
+
+* Fonte [Inter](https://rsms.me/inter/), licença SIL OFL 1.1 (`assets/fonts/LICENSE-Inter.txt`).
+* Ícones da interface: [Font Awesome Free](https://fontawesome.com/license/free), CC BY 4.0.
+* Logos de tecnologias: Font Awesome Free (marcas) e [Simple Icons](https://simpleicons.org), CC0.
 
 ## 📄 Licença
 

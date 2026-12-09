@@ -187,10 +187,10 @@ function renderizarProjetos(projetos) {
             data-challenge="${escapeHtml(proj.desafio || 'Desafio técnico não especificado.')}"
             data-arch="${escapeHtml(proj.arquitetura || 'Arquitetura padrão.')}"
             data-github="${escapeHtml(proj.linkGithub)}">
-            <i class="fas fa-info-circle"></i> Detalhes
+            <svg class="ic ic-info-circle" aria-hidden="true"><use href="#i-info-circle"/></svg> Detalhes
           </button>
           <a href="${escapeHtml(proj.linkGithub)}" target="_blank" rel="noopener noreferrer" class="btn-card">
-            <i class="fab fa-github"></i> Código
+            <svg class="ic ic-github" aria-hidden="true"><use href="#i-github"/></svg> Código
           </a>
         </div>
       </div>
@@ -407,7 +407,7 @@ function configurarModal() {
     e.preventDefault();
     const d = new FormData(form);
     const corpo = `${d.get('mensagem')}\n\n— ${d.get('nome')} (${d.get('email')})`;
-    location.href = `mailto:MatheusHdom@Gmail.com?subject=${encodeURIComponent(d.get('assunto'))}&body=${encodeURIComponent(corpo)}`;
+    location.href = `mailto:matheushdom@gmail.com?subject=${encodeURIComponent(d.get('assunto'))}&body=${encodeURIComponent(corpo)}`;
   });
 })();
 
@@ -430,63 +430,6 @@ function configurarModal() {
       ['--rx', '--ry', '--tx', '--ty'].forEach((v) => el.style.removeProperty(v));
     });
   });
-})();
-
-// --- 14. Rolagem seção por seção (desktop com mouse) ---
-(() => {
-  const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = window.matchMedia('(min-width: 981px) and (hover: hover) and (pointer: fine)');
-  const header = document.querySelector('header');
-  const stops = [...document.querySelectorAll('main > section'), document.querySelector('.footer')].filter(Boolean);
-  if (!header || stops.length < 2) return;
-
-  const H = () => header.offsetHeight;
-  const topoAbs = (el) => el.getBoundingClientRect().top + window.scrollY;
-  const alvo = (el) => (el.classList.contains('footer')
-    ? document.documentElement.scrollHeight - window.innerHeight
-    : Math.max(0, topoAbs(el) - H()));
-  const atual = () => {
-    const ref = window.scrollY + H() + 2;
-    let i = 0;
-    stops.forEach((s, k) => { if (topoAbs(s) <= ref) i = k; });
-    return i;
-  };
-
-  let travado = false;
-  let ultimo = 0;
-  const liberar = () => {
-    if (performance.now() - ultimo < 140) setTimeout(liberar, 60);
-    else travado = false;
-  };
-
-  window.addEventListener('wheel', (e) => {
-    if (!desktop.matches || reduzir.matches || e.ctrlKey) return;
-    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-    if (document.querySelector('.modal.show')) return;
-
-    e.preventDefault();
-    ultimo = performance.now();
-    if (travado) return;
-
-    const dir = Math.sign(e.deltaY);
-    const i = atual();
-    const rect = stops[i].getBoundingClientRect();
-
-    // Ainda há conteúdo da seção atual para ver: rola só até a borda dela
-    if (dir > 0) {
-      const resta = rect.bottom - window.innerHeight;
-      if (resta > 6) { window.scrollBy(0, Math.min(e.deltaY, resta)); return; }
-    } else {
-      const acima = H() - rect.top;
-      if (acima > 6) { window.scrollBy(0, -Math.min(-e.deltaY, acima)); return; }
-    }
-
-    const j = Math.min(stops.length - 1, Math.max(0, i + dir));
-    if (j === i) return;
-    travado = true;
-    window.scrollTo({ top: alvo(stops[j]), behavior: 'smooth' });
-    setTimeout(liberar, 700);
-  }, { passive: false });
 })();
 
 // --- 15. Competências: holofote no cartão e entrada suave ao rolar ---

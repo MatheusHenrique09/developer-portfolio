@@ -20,7 +20,7 @@
     "id": "2",
     "titulo": "Gerenciador de Biblioteca",
     "categoria": "backend",
-    "descricao": "CRUD completo de acervo bibliográfico com busca em tempo real e validações no backend.",
+    "descricao": "CRUD de acervo bibliográfico com busca em tempo real, sanitização de dados no formulário e validações no backend.",
     "tecnologias": [
       "PHP",
       "Laravel 12",
@@ -29,8 +29,8 @@
       "JavaScript"
     ],
     "problema": "Cadastrar e consultar o acervo de uma biblioteca de forma organizada, com dados consistentes.",
-    "desafio": "Aceitar valores monetários com vírgula ou ponto, convertendo-os para o formato do banco no envio, e validar tudo no servidor.",
-    "arquitetura": "Laravel 12 com Form Request (StoreBibliotecaRequest) para validação, views Blade com Bootstrap 5.3, filtro em tempo real em JavaScript puro, paginação e mensagens flash.",
+    "desafio": "Aceitar valores monetários em formatos diferentes (vírgula ou ponto) e validar tudo com rigor no servidor.",
+    "arquitetura": "Laravel 12 com validação no backend, views Blade com Bootstrap 5 e JavaScript puro para a busca em tempo real e a sanitização dos campos.",
     "imagem": "",
     "linkGithub": "https://github.com/MatheusHenrique09/library-management-laravel"
   },
@@ -38,17 +38,18 @@
     "id": "3",
     "titulo": "Network Asset Monitor",
     "categoria": "redes",
-    "descricao": "Monitor de ativos de rede em Python: teste de conectividade ICMP e scanner de portas TCP.",
+    "descricao": "Monitor de ativos de rede em Python com CLI, scanner de portas paralelo, testes automatizados e CI.",
     "tecnologias": [
       "Python",
-      "Socket",
+      "argparse",
       "ICMP",
-      "JSON",
-      "unittest"
+      "TCP",
+      "unittest",
+      "GitHub Actions"
     ],
     "problema": "Verificar se hosts da rede estão acessíveis e quais portas TCP estão abertas.",
-    "desafio": "Combinar o teste de ping com o scanner de portas via sockets (padrão 1-1024) e exportar os resultados de forma estruturada em JSON.",
-    "arquitetura": "Classe NetworkMonitor em monitor.py, ponto de entrada em main.py, funções auxiliares em utils.py e testes unitários com unittest na pasta tests.",
+    "desafio": "Varrer muitas portas com rapidez usando execução paralela, mantendo o resultado confiável e coberto por 32 testes automatizados.",
+    "arquitetura": "CLI com argparse, monitoramento ICMP e scanner TCP paralelo, exportação em JSON, testes unitários e CI com GitHub Actions. Documentado com README e CHANGELOG.",
     "imagem": "",
     "linkGithub": "https://github.com/MatheusHenrique09/network-asset-monitor"
   },
