@@ -44,7 +44,7 @@ Os projetos são lidos via `fetch`, então abrir o `index.html` direto do disco 
 
 ```bash
 python -m http.server 8000
-# abra http://localhost:8000
+# abra localhost:8000 no navegador
 ```
 
 Ou use a extensão **Live Server** do VS Code.
@@ -64,7 +64,7 @@ Em `assets/js/projetos.json`, adicione um item neste formato:
   "desafio": "O principal desafio técnico.",
   "arquitetura": "Como foi estruturado.",
   "imagem": "assets/img/projetos/meu-projeto.png",
-  "linkGithub": "https://github.com/usuario/repositorio"
+  "linkGithub": "https://github.com/MatheusHenrique09/cli-banking-system"
 }
 ```
 
