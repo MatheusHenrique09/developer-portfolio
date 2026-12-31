@@ -139,7 +139,7 @@ function mostrarMensagem(container, html) {
 async function carregarProjetos() {
   const container = document.getElementById("projects-container");
   try {
-    const response = await fetch('assets/js/projetos.json?v=20261231b');
+    const response = await fetch('assets/js/projetos.json?v=20261231c');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const projetos = await response.json();
     renderizarProjetos(projetos);
@@ -176,7 +176,7 @@ function renderizarProjetos(projetos) {
           <img src="${proj.imagem ? escapeHtml(proj.imagem) : placeholderSvg(proj)}" alt="${proj.imagem ? 'Prévia do projeto ' + escapeHtml(proj.titulo) : ''}" loading="lazy" decoding="async">
         </div>
         <h3>${escapeHtml(proj.titulo)}</h3>
-        <p>${escapeHtml(proj.descricao)}</p>
+        <p>${escapeHtml(proj.descricao).replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')}</p>
         <div class="tech-tags">
           ${tagsHtml}
         </div>
@@ -189,8 +189,7 @@ function renderizarProjetos(projetos) {
             data-github="${escapeHtml(proj.linkGithub)}">
             <svg class="ic ic-info-circle" aria-hidden="true"><use href="#i-info-circle"/></svg> Detalhes
           </button>
-${proj.linkDemo ? `<a href="${escapeHtml(proj.linkDemo)}" target="_blank" rel="noopener noreferrer" class="btn-card">Demo ao vivo</a>` : ""}
-                    <a href="${escapeHtml(proj.linkGithub)}" target="_blank" rel="noopener noreferrer" class="btn-card">
+          <a href="${escapeHtml(proj.linkGithub)}" target="_blank" rel="noopener noreferrer" class="btn-card">
             <svg class="ic ic-github" aria-hidden="true"><use href="#i-github"/></svg> Código
           </a>
         </div>
