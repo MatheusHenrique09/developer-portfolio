@@ -1,44 +1,51 @@
 [
   {
+    "arquitetura": "Aplicação web em MVC com Laravel 12 e Eloquent ORM, banco SQLite e views Blade com Bootstrap 5.3. Movimentações em transação com lock, exclusão segura com restauração, login com limite de tentativas e cadastro público desligado por padrão. 40 testes (152 asserções) rodando no CI em PHP 8.2 e 8.3.",
+    "categoria": "backend",
+    "desafio": "Garantir que a saída de estoque nunca passe do saldo, mesmo com operações simultâneas, e preservar o histórico de medicamentos excluídos.",
+    "descricao": "Sistema de estoque de farmácia com login, movimentações de entrada e saída, alertas de estoque mínimo e validade, e 40 testes automatizados com CI.",
     "id": "1",
-    "titulo": "PharmaStock - Controle de Farmácia",
-    "categoria": "backend",
-    "descricao": "Sistema de estoque de farmácia com alertas automáticos de estoque mínimo e de validade, busca e paginação.",
-    "tecnologias": [
-      "PHP",
-      "Laravel 12",
-      "SQLite",
-      "Bootstrap 5"
-    ],
+    "imagem": "https://raw.githubusercontent.com/MatheusHenrique09/pharmacy-inventory-system/main/docs/capturas/lista.png",
+    "linkGithub": "https://github.com/MatheusHenrique09/pharmacy-inventory-system",
     "problema": "Acompanhar o estoque mínimo e as datas de validade dos medicamentos para evitar falta de produtos e perdas por vencimento.",
-    "desafio": "Gerar alertas automáticos (estoque abaixo do mínimo, vencidos e a vencer em 30 dias) e validar os dados com rigor no servidor.",
-    "arquitetura": "Aplicação web em MVC com Laravel 12 e Eloquent ORM, banco SQLite e views Blade com Bootstrap 5.3. Busca por nome, fabricante ou lote e paginação nativa.",
-    "imagem": "",
-    "linkGithub": "https://github.com/MatheusHenrique09/pharmacy-inventory-system"
-  },
-  {
-    "id": "2",
-    "titulo": "Gerenciador de Biblioteca",
-    "categoria": "backend",
-    "descricao": "CRUD de acervo bibliográfico com busca em tempo real, sanitização de dados no formulário e validações no backend.",
     "tecnologias": [
       "PHP",
       "Laravel 12",
       "SQLite",
       "Bootstrap 5",
-      "JavaScript"
+      "PHPUnit",
+      "GitHub Actions"
     ],
-    "problema": "Cadastrar e consultar o acervo de uma biblioteca de forma organizada, com dados consistentes.",
-    "desafio": "Aceitar valores monetários em formatos diferentes (vírgula ou ponto) e validar tudo com rigor no servidor.",
-    "arquitetura": "Laravel 12 com validação no backend, views Blade com Bootstrap 5 e JavaScript puro para a busca em tempo real e a sanitização dos campos.",
-    "imagem": "",
-    "linkGithub": "https://github.com/MatheusHenrique09/library-management-laravel"
+    "titulo": "PharmaStock - Controle de Farmácia"
   },
   {
-    "id": "3",
-    "titulo": "Network Asset Monitor",
+    "arquitetura": "Laravel 12 com validação no backend, views Blade com Bootstrap 5 e JavaScript puro para a busca em tempo real. Dashboard com contadores, filtro por gênero, capas de livros e 43 testes rodando no CI em PHP 8.2 e 8.3.",
+    "categoria": "backend",
+    "desafio": "Aceitar valores monetários em formatos diferentes (vírgula ou ponto), validar tudo com rigor no servidor e manter as regras de empréstimo confiáveis.",
+    "descricao": "Sistema de biblioteca com acervo, clientes e empréstimos, dashboard, busca em tempo real e 43 testes automatizados com CI.",
+    "id": "2",
+    "imagem": "https://raw.githubusercontent.com/MatheusHenrique09/library-management-laravel/main/assets/demo.gif",
+    "linkGithub": "https://github.com/MatheusHenrique09/library-management-laravel",
+    "problema": "Cadastrar e consultar o acervo de uma biblioteca de forma organizada, controlando clientes e empréstimos com dados consistentes.",
+    "tecnologias": [
+      "PHP",
+      "Laravel 12",
+      "SQLite",
+      "Bootstrap 5",
+      "JavaScript",
+      "PHPUnit"
+    ],
+    "titulo": "Gerenciador de Biblioteca"
+  },
+  {
+    "arquitetura": "CLI com argparse, monitoramento ICMP e scanner TCP paralelo, exportação em JSON, testes unitários e CI com GitHub Actions. Documentado com README e CHANGELOG.",
     "categoria": "redes",
+    "desafio": "Varrer muitas portas com rapidez usando execução paralela, mantendo o resultado confiável e coberto por 32 testes automatizados.",
     "descricao": "Monitor de ativos de rede em Python com CLI, scanner de portas paralelo, testes automatizados e CI.",
+    "id": "3",
+    "imagem": "https://raw.githubusercontent.com/MatheusHenrique09/network-asset-monitor/main/assets/demo-terminal.png",
+    "linkGithub": "https://github.com/MatheusHenrique09/network-asset-monitor",
+    "problema": "Verificar se hosts da rede estão acessíveis e quais portas TCP estão abertas.",
     "tecnologias": [
       "Python",
       "argparse",
@@ -47,42 +54,60 @@
       "unittest",
       "GitHub Actions"
     ],
-    "problema": "Verificar se hosts da rede estão acessíveis e quais portas TCP estão abertas.",
-    "desafio": "Varrer muitas portas com rapidez usando execução paralela, mantendo o resultado confiável e coberto por 32 testes automatizados.",
-    "arquitetura": "CLI com argparse, monitoramento ICMP e scanner TCP paralelo, exportação em JSON, testes unitários e CI com GitHub Actions. Documentado com README e CHANGELOG.",
-    "imagem": "",
-    "linkGithub": "https://github.com/MatheusHenrique09/network-asset-monitor"
+    "titulo": "Network Asset Monitor"
   },
   {
-    "id": "4",
-    "titulo": "CLI Banking System",
+    "arquitetura": "Regras de negócio compartilhadas entre a CLI e a interface web em Flask, pacote instalável, Docker e CI com lint, tipos, testes em Python 3.11 a 3.14, auditoria de dependências e build do pacote.",
     "categoria": "backend",
-    "descricao": "Sistema bancário em linha de comando com POO, validações e testes unitários.",
+    "desafio": "Garantir a integridade das operações com valores decimais exatos, senha com hash scrypt, proteção CSRF e limite de tentativas, cobrindo as regras com testes automatizados.",
+    "descricao": "Sistema bancário em Python com interface de terminal e web (Flask) compartilhando as mesmas regras: contas, depósito, saque com senha, extrato e empréstimos.",
+    "id": "4",
+    "imagem": "https://raw.githubusercontent.com/MatheusHenrique09/cli-banking-system/main/assets/demo-terminal.png",
+    "linkGithub": "https://github.com/MatheusHenrique09/cli-banking-system",
+    "problema": "Modelar operações bancárias (conta, depósito, saque, saldo, extrato e empréstimos) com corretude de dinheiro e segurança.",
     "tecnologias": [
       "Python",
+      "Flask",
       "POO",
-      "unittest"
+      "pytest",
+      "Docker",
+      "GitHub Actions"
     ],
-    "problema": "Modelar operações bancárias básicas (conta, depósito, saque, saldo e extrato) em uma aplicação de terminal.",
-    "desafio": "Garantir a integridade das operações, como validação de saldo no saque e das entradas, cobrindo as regras com testes automatizados.",
-    "arquitetura": "Arquitetura modular: bank.py com as classes Conta e Banco (POO), main.py com o menu CLI e testes em tests/test_bank.py.",
-    "imagem": "",
-    "linkGithub": "https://github.com/MatheusHenrique09/cli-banking-system"
+    "titulo": "CLI Banking System"
   },
   {
-    "id": "5",
-    "titulo": "Text Stylometry Detector",
+    "arquitetura": "Algoritmo de análise estatística de texto em Python, com interface de comparação, 28 testes automatizados e CI no GitHub Actions.",
     "categoria": "backend",
-    "descricao": "Algoritmo de análise estatística de texto para identificar assinatura estilométrica e similaridade textual.",
+    "desafio": "Implementar o método COH-PIAH, que compara textos a partir de características estatísticas da escrita.",
+    "descricao": "Algoritmo de análise estatística de texto para identificar assinatura estilométrica e similaridade textual, com 28 testes e CI.",
+    "id": "5",
+    "imagem": "https://raw.githubusercontent.com/MatheusHenrique09/text-stylometry-detector/main/docs/interface.png",
+    "linkGithub": "https://github.com/MatheusHenrique09/text-stylometry-detector",
+    "problema": "Identificar a assinatura estilométrica de um texto e medir o quanto ele se parece com outros.",
     "tecnologias": [
+      "Python",
       "Análise de texto",
       "Estatística",
-      "Método COH-PIAH"
+      "Método COH-PIAH",
+      "GitHub Actions"
     ],
-    "problema": "Identificar a assinatura estilométrica de um texto e medir o quanto ele se parece com outros.",
-    "desafio": "Implementar o método COH-PIAH, que compara textos a partir de características estatísticas da escrita.",
-    "arquitetura": "Algoritmo de análise estatística de texto, com o código-fonte organizado na pasta src do repositório.",
-    "imagem": "",
-    "linkGithub": "https://github.com/MatheusHenrique09/text-stylometry-detector"
+    "titulo": "Text Stylometry Detector"
+  },
+  {
+    "arquitetura": "Página estática com HTML, CSS e JavaScript puros, animações e áudio, publicada no Netlify com demo aberta e capturas no repositório.",
+    "categoria": "frontend",
+    "desafio": "Criar as interações (cadeado, carta, velas que apagam) só com HTML, CSS e JavaScript puro, funcionando bem no celular.",
+    "descricao": "Página interativa de aniversário com cadeado, carta animada, bolo com velas para apagar e música, feita como presente real e publicada com demo.",
+    "id": "6",
+    "imagem": "https://raw.githubusercontent.com/MatheusHenrique09/pagina-aniversario-interativa/main/docs/capturas/capa-final.png",
+    "linkGithub": "https://github.com/MatheusHenrique09/pagina-aniversario-interativa",
+    "problema": "Transformar um parabéns comum em uma experiência interativa e personalizada, que a pessoa abre e explora.",
+    "tecnologias": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Netlify"
+    ],
+    "titulo": "Página de Aniversário Interativa"
   }
 ]
