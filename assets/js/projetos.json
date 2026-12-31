@@ -99,7 +99,7 @@
     "desafio": "Criar as interações (cadeado, carta, velas que apagam) só com HTML, CSS e JavaScript puro, funcionando bem no celular.",
     "descricao": "Página interativa de aniversário com cadeado, carta animada, bolo com velas para apagar e música, feita como presente real e publicada com demo.",
     "id": "6",
-    "imagem": "https://raw.githubusercontent.com/MatheusHenrique09/pagina-aniversario-interativa/main/docs/capturas/capa-final.png",
+    "imagem": "https://raw.githubusercontent.com/MatheusHenrique09/pagina-aniversario-interativa/main/docs/capturas/01-cadeado.png",
     "linkGithub": "https://github.com/MatheusHenrique09/pagina-aniversario-interativa",
     "problema": "Transformar um parabéns comum em uma experiência interativa e personalizada, que a pessoa abre e explora.",
     "tecnologias": [
