@@ -139,7 +139,7 @@ function mostrarMensagem(container, html) {
 async function carregarProjetos() {
   const container = document.getElementById("projects-container");
   try {
-    const response = await fetch('assets/js/projetos.json');
+    const response = await fetch('assets/js/projetos.json?v=20261231');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const projetos = await response.json();
     renderizarProjetos(projetos);
