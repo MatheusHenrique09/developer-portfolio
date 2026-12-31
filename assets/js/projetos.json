@@ -97,7 +97,7 @@
     "arquitetura": "Página estática com HTML, CSS e JavaScript puros, animações e áudio, publicada no Netlify com demo aberta e capturas no repositório.",
     "categoria": "frontend",
     "desafio": "Criar as interações (cadeado, carta, velas que apagam) só com HTML, CSS e JavaScript puro, funcionando bem no celular.",
-    "descricao": "Página interativa de aniversário com cadeado, carta animada, bolo com velas para apagar e música, feita como presente real e publicada com demo. Demo ao vivo: https://dreamy-horse-bb3722.netlify.app/",
+    "descricao": "Página interativa de aniversário com cadeado, carta animada, bolo com velas para apagar e música, feita como presente real e publicada com demo. Demo ao vivo: https://dreamy-horse-bb3722.netlify.app/ (senha do cadeado: 0101)",
     "id": "6",
     "imagem": "https://raw.githubusercontent.com/MatheusHenrique09/pagina-aniversario-interativa/main/docs/capturas/01-cadeado.png",
     "linkGithub": "https://github.com/MatheusHenrique09/pagina-aniversario-interativa",
