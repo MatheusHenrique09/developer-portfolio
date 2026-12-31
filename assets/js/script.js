@@ -189,7 +189,8 @@ function renderizarProjetos(projetos) {
             data-github="${escapeHtml(proj.linkGithub)}">
             <svg class="ic ic-info-circle" aria-hidden="true"><use href="#i-info-circle"/></svg> Detalhes
           </button>
-          <a href="${escapeHtml(proj.linkGithub)}" target="_blank" rel="noopener noreferrer" class="btn-card">
+${proj.linkDemo ? `<a href="${escapeHtml(proj.linkDemo)}" target="_blank" rel="noopener noreferrer" class="btn-card">Demo ao vivo</a>` : ""}
+                    <a href="${escapeHtml(proj.linkGithub)}" target="_blank" rel="noopener noreferrer" class="btn-card">
             <svg class="ic ic-github" aria-hidden="true"><use href="#i-github"/></svg> Código
           </a>
         </div>
